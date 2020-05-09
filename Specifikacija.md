@@ -41,3 +41,43 @@ Drugi nivo (Kvar reda):
 
 Treći nivo (Kritično stanje):
 - Kritično stanje nizova – Vise od X redova parcele imaju problem
+
+### Spisak pravila
+#### Pravila navodnjavanja
+**1. Otvaranje ventila na osnovu vlažnosti**
+- Primljeno je očitavanje senzora vlažnosti
+- Nije padala kiša prethodnih sat vremena
+- Vlažnost je ispod minimalnog nivoa
+  - Minimalni nivo zavisi od tipa useva i njegove trenutne faze razvoja
+- Ventil senzora koji je poslao očitavanje ima status OK
+- Ventil je trenutno zatvoren
+- Pumpa ima kapacitet za još jedan otvoren ventil
+
+**2. Zatvaranje ventila na osnovu vlažnosti**
+- Senzor na istoj poziciji javlja vlažnost veću od maksimalne
+  - Maksimalni nivo zavisi od tipa useva i njegove trenutne faze razvoja
+- Ventil ima status OK
+- Ventil je otvoren
+
+**3. Otvaranje pumpe**
+- Pumpa je zatvorena
+- Bar jedan ventil u nizu je otvoren
+- Pumpa ima status OK
+- Pumpa je zatvorena
+
+**4. Zatvaranje svih ventila i pumpe u nizu zbog kiše**
+- Sva očitavanja senzora kiše u prethodnih pola sata javljaju da pada kiša
+
+**5. Zatvaranje ventila zbog preopterećenja pumpe**
+- Pumpa prijavljuje da je preopterećena
+  - Ima više otvorenih ventila nego što može da podrži
+- Uzimaju se svi senzori čiji ventili parnjaci su otvoreni
+- Traži se senzor sa najvećom vrednošću vlažnosti
+- Senzor sa najvećom vrednošću nije ispod minimalne
+- Ukoliko postoji takav senzor, njegov ventil parnjak se zatvara
+
+**6. Zatvaranje pumpe**
+- Svi ventili u nizu su zatvoreni
+- Pumpa je otvorena
+- Pumpa ima status OK
+
