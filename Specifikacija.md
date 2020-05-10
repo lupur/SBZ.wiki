@@ -69,8 +69,7 @@ Treći nivo (Kritično stanje):
 - Sva očitavanja senzora kiše u prethodnih pola sata javljaju da pada kiša
 
 **5. Zatvaranje ventila zbog preopterećenja pumpe**
-- Pumpa prijavljuje da je preopterećena
-  - Ima više otvorenih ventila nego što može da podrži
+- Ima više otvorenih ventila nego što pumpa može da podrži
 - Uzimaju se svi senzori čiji ventili parnjaci su otvoreni
 - Traži se senzor sa najvećom vrednošću vlažnosti
 - Senzor sa najvećom vrednošću nije ispod minimalne
