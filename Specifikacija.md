@@ -62,7 +62,6 @@ Treći nivo (Kritično stanje):
 - Pumpa je zatvorena
 - Bar jedan ventil u nizu je otvoren
 - Pumpa ima status OK
-- Pumpa je zatvorena
 
 **4. Zatvaranje svih ventila i pumpe u nizu zbog kiše**
 - Sva očitavanja senzora kiše u prethodnih pola sata javljaju da pada kiša
