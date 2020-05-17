@@ -51,7 +51,6 @@ Treći nivo (Kritično stanje):
   - Minimalni nivo zavisi od tipa useva i njegove trenutne faze razvoja
 - Ventil senzora koji je poslao očitavanje ima status OK
 - Ventil je trenutno zatvoren
-- Pumpa ima kapacitet za još jedan otvoren ventil
 
 **2. Zatvaranje ventila na osnovu vlažnosti**
 - Senzor na istoj poziciji javlja vlažnost veću od maksimalne
