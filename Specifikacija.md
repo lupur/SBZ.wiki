@@ -78,3 +78,76 @@ Treći nivo (Kritično stanje):
 - Pumpa je otvorena
 - Pumpa ima status OK
 
+
+### Pravila prijave greske
+
+ErrorEvent - klasa koja cuva sve greske. Ima cetiri nivoa/tipa:
+- Greska uredjaja iz seta (valve/moisture)
+- Greska pumpe
+- Greska niza
+- Greska fielda
+Ukoliko ErrorEvent nema fixedAt vrednost (fixedAt == null) - Greska je i dalje aktivna
+U suprotnom se smatra da je greska ispravljena i ne uzima se vise u obzir
+
+** NIVO I:
+
+** 11) Device set error reporting
+- Novi reading ulaz koji ima vrednost ERROR
+- Uredjaj je ili tipa moisture ili tipa valve
+- Za isti uredjaj ne postoji prethodno prijavljenja greska, a da je pri tom i dalje aktivna (fixedAt== null)
+* U tom slucaju se pravi novi EventError za dati uredjaj. EventError ima tip DEVICE_SET_ERROR
+
+** 12) Pump error reporting
+- Novi reading ulaz koji ima vrednost ERROR
+- Uredjaj je tipa pump
+- Za isti uredjaj ne postoji prethodno prijavljenja greska, a da je pri tom i dalje aktivna (fixedAt== null)
+* U tom slucaju se pravi novi EventError za dati uredjaj. EventError ima tip PUMP_ERROR
+
+** 13) Device error fix for both set device and pump
+- Novi reading ulaz koji ima vrednost OK
+- Svejedno je koji je uredjaj u pitanju
+- Za isti uredjaj postoji prethodno prijavljena greska, a da je pri tom i dalje aktivna (fixedAt == null)
+- U prethodnih X sekundi/minuta nije bilo reading ulaza za isti uredjaj sa vrednoscu ERROR
+* U tom slucaju se prethodno prijavljenoj gresci (odnosno ErrorEvent objektu) dodaje fixedAt vrednost 
+
+** NIVO II:
+
+** 21) Array error report caused by device sets issues (sensors and valves)
+- Prijavljen je novi ErrorEvent tipa DEVICE_SET_ERROR koji nema definisanu fixedAt vrednost
+- Pronalazi se valve ili moisture za koji je prijavljena greska
+- Pronalazi se niz kom uredjaj sa greskom pripada i pronalazi se broj uredjaja tipa valve ili sensor za dati niz
+- Trenutno 50% ili vise uredjaja tipa valve ili sensor, koji pripadaju datom nizu, ima aktivnu gresku
+- Dati niz nema vec prijavljenu gresku, koja je i dalje aktivna
+* U tom slucaju se pravi novi EventError za dati niz. EventError ima tip ARRAY_ERROR
+
+** 22) Array error report caused by pump issue
+- Prijavljen je novi ErrorEvent tipa PUMP_ERROR koji nema definisanu fixedAt vrednost
+- Pronalazi se niz kom pumpa sa greskom pripada
+- Dati niz nema vec prijavljenu gresku, koja je i dalje aktivna
+* U tom slucaju se pravi novi EventError za dati niz. EventError ima tip ARRAY_ERROR 
+
+** 23)
+- Promenjen je EventError tipa DEVICE_SET_ERROR ili tipa PUMP_ERROR, pri cemu je postavljena fixedAt vrednost (greska inaktivirana)
+- Pronalaze se uredjaj za koji je promenjen event, a zatim i niz kom on pripada
+- Trenutno je manje od 50% uredjaja tipa valve ili sensor, koji pripadaju datom nizu, sa aktivnom greskom
+- Za pumpu istog niza ne postoji prethodno prijavljena greska, a da je pri tom i dalje aktivna
+- Postoji aktivna greska za dati niz
+* U tom slucaju greska se inaktivira, odnosno ErrorEventu datog niza se dodeljuje fixedAt vrednost
+
+** Nivo III:
+
+** 31) Field error report
+- Prijavljen je novi EventError tipa ARRAY_ERROR koji nema definisanu fixedAt vrednost
+- Pronalazi se field kome dati niz pripada
+- Pronalaze se svi nizovi datog field-aktivna
+- Trenutno za 50% ili vise nizova datog field-a postoji prijavljena aktivna greska
+- Dati field nema vec prijavljenu gresku koja je i dalje aktivna
+* U tom slucaju se pravi novi EventError za dati field. EventError ima tip FIELD_ERROR
+
+** 32) Field error fix
+- Promenjen je EventError tipa ARRAY_ERROR, pri cemu je postavljena fixedAt vrednost (greska inaktivirana)
+- Pronalazi se niz za koji je promenjen event, a zatim i field kome on pripada
+- Trenutno je manje od 50% nizova datog field-a koji imaju aktivnu gresku
+- Postoji aktinva greska za dati field
+* U tom slucaju greska se inaktivira, odnosno ErrorEventu datog niza se dodeljuje fixedAt vrednost
+
